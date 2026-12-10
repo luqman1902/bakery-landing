@@ -1,0 +1,3 @@
+Letak gambar anda di folder ini, contoh: images/croissant.jpg
+Kemudian dalam index.html, tukar <span>...</span> di dalam <figure class="ph"> kepada:
+<img src="images/croissant.jpg" alt="Croissant">
