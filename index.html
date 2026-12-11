@@ -135,6 +135,16 @@ input,select,textarea{font:16px Jost,sans-serif;min-height:48px;padding:10px 16p
 input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 30%,transparent)}
 textarea{min-height:100px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg legend{font-weight:500;font-size:14px;padding:0;margin-bottom:6px}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;gap:2px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);transition:border-color .2s,background .2s}
+.seg b{font-weight:600}
+.seg small{font-weight:400;color:var(--mute);font-size:13px}
+.seg input:checked+span{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 16%,var(--bg))}
+.seg input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+[hidden]{display:none!important}
 .ok{display:none;padding:14px 16px;border-radius:14px;background:var(--c1);color:#3a221d;font-weight:500}
 .ok.on{display:block}
 
@@ -291,7 +301,7 @@ footer p,footer li{font-size:15px;opacity:.9}
   <div class="otext">
     <span class="eyebrow">Tempahan</span>
     <h2>Tempah Awal, Ambil Panas</h2>
-    <p>Hantar tempahan anda sekurang-kurangnya sehari lebih awal untuk kek dan kuantiti besar. Kami akan hubungi anda untuk pengesahan.</p>
+    <p>Hantar tempahan anda sekurang-kurangnya sehari lebih awal untuk kek dan kuantiti besar. Pilih sama ada ambil sendiri atau penghantaran ke rumah — kami akan hubungi anda untuk pengesahan.</p>
     <figure class="ph" style="--r:16/10;width:100%"><span>Suasana kedai / dapur<small>1200×750</small></span></figure>
   </div>
   <form id="form">
@@ -299,9 +309,15 @@ footer p,footer li{font-size:15px;opacity:.9}
       <label>Nama<input id="f-nama" required autocomplete="name"></label>
       <label>No. telefon<input id="f-tel" type="tel" required autocomplete="tel"></label>
     </div>
+    <fieldset class="seg">
+      <legend>Cara terima</legend>
+      <label><input type="radio" name="cara" value="ambil" checked><span><b>Ambil sendiri</b><small>Di rumah kami, Dengkil</small></span></label>
+      <label><input type="radio" name="cara" value="hantar"><span><b>Penghantaran</b><small>Caj ikut jarak</small></span></label>
+    </fieldset>
+    <label id="alamatWrap" hidden>Alamat penghantaran<textarea id="f-alamat" placeholder="No. rumah, jalan, taman, poskod" autocomplete="street-address"></textarea></label>
     <div class="two">
       <label>Jenis tempahan<select id="f-jenis"><option>Roti &amp; pastri</option><option>Kek tempahan</option><option>Katering / majlis</option></select></label>
-      <label>Tarikh ambil<input id="f-tarikh" type="date" required></label>
+      <label><span id="tarikhLbl">Tarikh ambil</span><input id="f-tarikh" type="date" required></label>
     </div>
     <label>Butiran<textarea id="f-nota" placeholder="Contoh: 12 croissant mentega, 1 kek coklat 2kg"></textarea></label>
     <button class="btn" type="submit">Hantar Tempahan</button>
@@ -364,10 +380,20 @@ footer p,footer li{font-size:15px;opacity:.9}
   f.value=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
   document.getElementById('yr').textContent=d.getFullYear();
 
-  document.getElementById('form').addEventListener('submit',e=>{
+  // ambil sendiri / penghantaran
+  const form=document.getElementById('form'),alamatWrap=document.getElementById('alamatWrap'),alamat=document.getElementById('f-alamat'),tarikhLbl=document.getElementById('tarikhLbl');
+  form.addEventListener('change',e=>{
+    if(e.target.name!=='cara')return;
+    const hantar=e.target.value==='hantar';
+    alamatWrap.hidden=!hantar;alamat.required=hantar;
+    tarikhLbl.textContent=hantar?'Tarikh hantar':'Tarikh ambil';
+  });
+
+  form.addEventListener('submit',e=>{
     e.preventDefault();
     const ok=document.getElementById('ok'),nama=document.getElementById('f-nama').value.trim();
-    ok.textContent=`Terima kasih, ${nama}! Ini hanya demo — sambungkan borang ke WhatsApp, e-mel atau sistem tempahan anda.`;
+    const cara=form.elements.cara.value==='hantar'?'penghantaran':'ambil sendiri';
+    ok.textContent=`Terima kasih, ${nama}! Tempahan (${cara}) diterima. Ini hanya demo — sambungkan borang ke WhatsApp, e-mel atau sistem tempahan anda.`;
     ok.classList.add('on');
   });
 }
