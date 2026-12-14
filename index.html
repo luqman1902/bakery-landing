@@ -112,18 +112,46 @@ header .btn{min-height:40px;padding:0 20px;font-size:13px}
 .price span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .price em{font:400 38px/1 var(--script);color:var(--choc);font-style:normal}
 
-/* menu */
+/* katalog */
 .menu-sec{background:var(--bg2)}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);gap:16px}
-.gal .ph{aspect-ratio:auto;height:100%}
-.gal .big{grid-column:span 2;grid-row:span 2}
-.gal .wide{grid-column:span 2}
-.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px;margin-top:52px}
-.mi{display:flex;align-items:baseline;gap:12px;padding:12px 0}
-.mi .n{font:400 21px var(--serif)}
-.mi .d{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
-.mi .p{white-space:nowrap;font-weight:600;color:var(--choc)}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.prod{background:var(--card);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:12px;box-shadow:0 26px 40px -32px rgb(60 25 15/.45)}
+.prod .ph{--r:1/1;border-radius:16px}
+.prod h3{font-size:21px;line-height:1.2}
+.prod .desc{font-size:14px;line-height:1.5;color:var(--mute)}
+.prod .cost{margin-top:auto;font-weight:600;font-size:18px;color:var(--choc)}
+.prod .btn{width:100%;padding:0 10px;font-size:13px;min-height:44px}
+.qty{display:inline-flex;align-items:center;align-self:flex-start;border:1.5px solid var(--line);border-radius:999px;background:var(--bg)}
+.qty button{width:40px;height:40px;border:0;background:none;color:var(--ink);font:600 20px/1 Jost,sans-serif;cursor:pointer;border-radius:50%}
+.qty input{width:42px;min-height:40px;padding:0;border:0;border-radius:0;background:none;text-align:center;font-weight:600;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .note{font-size:13px;color:var(--mute);text-align:center;margin-top:24px}
+
+/* troli */
+.cartbtn{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer}
+.cartbtn b{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--choc);color:var(--chocI);font:600 11px/20px Jost,sans-serif}
+.drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,420px);max-width:100%;height:100%;height:100dvh;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink)}
+.drawer[open]{display:flex;flex-direction:column}
+.drawer::backdrop{background:rgb(20 10 8/.55)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.items{flex:1;overflow:auto;list-style:none;margin:0;padding:0 20px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.item .info{display:grid;gap:6px;justify-items:start}
+.item .info b{font-weight:600;line-height:1.3}
+.item small{color:var(--mute);font-size:13px}
+.item .end{display:grid;justify-items:end;align-content:space-between;gap:8px}
+.del{border:0;background:none;padding:6px 0;color:var(--mute);font:500 13px Jost,sans-serif;text-decoration:underline;cursor:pointer}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.dfoot{display:grid;gap:12px;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;display:none;justify-content:space-between;box-shadow:0 16px 30px -12px rgb(40 15 10/.6)}
+.bar:hover{transform:none}
+.summary{background:var(--bg);border:1.5px dashed var(--rose);border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:14px}
+.summary ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.summary li{display:flex;justify-content:space-between;gap:12px}
+.ok a{font-weight:600}
 
 /* tempahan */
 .order{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
@@ -195,12 +223,18 @@ footer p,footer li{font-size:15px;opacity:.9}
   .hero-img{justify-self:center;width:min(80%,360px);margin-bottom:-48px}
   .feat{padding-top:80px}
   .vimg{justify-self:center;width:min(80%,360px);order:2}
-  .menu-list{grid-template-columns:1fr}
-  .gal{grid-template-columns:1fr 1fr}
+  .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prod{padding:8px;border-radius:18px}
+  .prod h3{font-size:18px}
+  .bar.on{display:flex}
+  body.has-cart footer{padding-bottom:96px}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
   .cards{grid-template-columns:1fr}
+  .prod .desc{display:none}
+  header .wrap{gap:8px}
+  .logo{font-size:25px}
   .two{grid-template-columns:1fr}
   .fgrid{grid-template-columns:1fr}
   .frow{flex-direction:column;align-items:flex-start}
@@ -213,12 +247,15 @@ footer p,footer li{font-size:15px;opacity:.9}
   <a class="logo" href="#utama">Ema<i>Bakery</i></a>
   <nav id="nav"><ul>
     <li><a href="#utama" aria-current="true">Utama</a></li>
-    <li><a href="#kenapa">Kenapa Kami</a></li>
     <li><a href="#menu">Menu</a></li>
     <li><a href="#tempah">Tempah</a></li>
     <li><a href="#lawati">Lawati Kami</a></li>
   </ul></nav>
-  <a class="btn" href="#tempah">Tempah</a>
+  <a class="btn" href="#menu">Tempah</a>
+  <button class="cartbtn" type="button" data-open-cart aria-label="Buka troli">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+    <b id="count" hidden></b>
+  </button>
   <button class="menu" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
@@ -232,68 +269,21 @@ footer p,footer li{font-size:15px;opacity:.9}
       <h1>Saat Manis Bermula di Sini.</h1>
       <p>Roti, pastri dan kek yang dibuat dengan tangan menggunakan mentega asli dan bahan pilihan. Datang awal, ambil yang masih panas.</p>
       <div class="row">
-        <a class="btn" href="#tempah">Tempah Sekarang</a>
-        <a class="lnk" href="#menu">Lihat Menu →</a>
+        <a class="btn" href="#menu">Tempah Sekarang</a>
       </div>
     </div>
     <figure class="ph round hero-img float"><img src="images/kek1.jpeg" alt="Kek dari Ema Bakery"></figure>
   </div>
 </section>
 
-<!-- ===== CIRI ===== -->
-<section class="feat"><div class="wrap">
-  <ul>
-    <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
-      <div><b>Buka Setiap Hari</b><small>7 pagi – 8 malam</small></div></li>
-    <li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c-3 0-4-2-4-4 2 0 4 1 4 4zM12 13c3 0 4-2 4-4-2 0-4 1-4 4zM12 9c-2.5 0-3.5-2-3.5-4C10.5 5 12 6.5 12 9zM12 9c2.5 0 3.5-2 3.5-4C13.5 5 12 6.5 12 9zM12 17c-3 0-4-2-4-4 2 0 4 1 4 4zM12 17c3 0 4-2 4-4-2 0-4 1-4 4z"/></svg></span>
-      <div><b>Bahan Asli</b><small>Mentega tulen, tanpa pengawet</small></div></li>
-  </ul>
-</div></section>
-
-<!-- ===== KENAPA PILIH KAMI ===== -->
-<section class="band" id="kenapa"><div class="wrap">
-  <div class="head">
-    <span class="eyebrow">Kenapa pilih kami</span>
-    <h2>Dibuat Perlahan, Dinikmati Sepenuhnya</h2>
-    <p>Kami percaya roti yang sedap bermula dengan masa, kesabaran dan bahan yang jujur. Setiap hari, semuanya diuli dan dibakar di dapur kami sendiri.</p>
-  </div>
-  <div class="cards">
-    <article class="card">
-      <h3>Roti Artisan</h3>
-      <figure class="ph" style="--r:1/1"><img src="images/kek2.jpeg" alt="Roti Artisan"></figure>
-      <p>Doh ditapai perlahan semalaman untuk rasa yang lebih dalam dan kulit yang rangup.</p>
-      <div class="price"><span>Dari</span><em>RM 9</em><span>sebuku</span></div>
-    </article>
-    <article class="card">
-      <h3>Pastri Manis</h3>
-      <figure class="ph" style="--r:1/1"><img src="images/kek3.jpeg" alt="Pastri Manis"></figure>
-      <p>Croissant berlapis, danish buah dan kayu manis gulung — dibakar segar setiap pagi.</p>
-      <div class="price"><span>Dari</span><em>RM 6</em><span>sebiji</span></div>
-    </article>
-    <article class="card">
-      <h3>Kek Tempahan</h3>
-      <figure class="ph" style="--r:1/1"><img src="images/kek4.jpeg" alt="Kek Tempahan"></figure>
-      <p>Kek hari jadi, majlis dan perkahwinan, direka ikut citarasa anda.</p>
-      <div class="price"><span>Dari</span><em>RM 12</em><span>sepotong</span></div>
-    </article>
-  </div>
-</div></section>
-
-<!-- ===== MENU / GALERI ===== -->
+<!-- ===== KATALOG ===== -->
 <section class="band menu-sec" id="menu"><div class="wrap">
   <div class="head">
-    <span class="eyebrow">Paling laris</span>
+    <span class="eyebrow">Katalog</span>
     <h2>Menu Kegemaran</h2>
-    <p>Antara yang paling laris di kaunter kami. Menu berubah ikut musim.</p>
+    <p>Pilih kuantiti, masukkan ke troli, kemudian hantar tempahan terus ke WhatsApp kami.</p>
   </div>
-  <div class="gal">
-    <figure class="ph"><img src="images/kek5.jpeg" alt="..."></figure>
-    <figure class="ph"><img src="images/kek6.jpeg" alt="Roti kayu manis"></figure>
-    <figure class="ph big"><img src="images/kek7.jpeg" alt="Kek strawberi (gambar utama)"></figure>
-    <figure class="ph wide"><img src="images/kek1.jpeg" alt="Baguette &amp; roti panjang"></figure>
-  </div>
-  <div class="menu-list" id="menuList"></div>
-  <p class="note">Harga contoh — sila kemas kini mengikut menu sebenar.</p>
+  <div class="catalog" id="catalog"></div>
 </div></section>
 
 <!-- ===== TEMPAH ===== -->
@@ -301,10 +291,11 @@ footer p,footer li{font-size:15px;opacity:.9}
   <div class="otext">
     <span class="eyebrow">Tempahan</span>
     <h2>Tempah Awal, Ambil Panas</h2>
-    <p>Hantar tempahan anda sekurang-kurangnya sehari lebih awal untuk kek dan kuantiti besar. Pilih sama ada ambil sendiri atau penghantaran ke rumah — kami akan hubungi anda untuk pengesahan.</p>
-    <figure class="ph" style="--r:16/10;width:100%"><span>Suasana kedai / dapur<small>1200×750</small></span></figure>
+    <p>Semak troli, isi butiran dan hantar melalui WhatsApp. Buat tempahan sekurang-kurangnya sehari lebih awal untuk kek dan kuantiti besar. Pilih sama ada ambil sendiri atau penghantaran ke rumah.</p>
+    <figure class="ph" style="--r:16/10;width:100%"><img src="images/kitchenvibe.jpg" alt="apartment"></figure>
   </div>
   <form id="form">
+    <div class="summary" id="summary" aria-live="polite"></div>
     <div class="two">
       <label>Nama<input id="f-nama" required autocomplete="name"></label>
       <label>No. telefon<input id="f-tel" type="tel" required autocomplete="tel"></label>
@@ -315,51 +306,148 @@ footer p,footer li{font-size:15px;opacity:.9}
       <label><input type="radio" name="cara" value="hantar"><span><b>Penghantaran</b><small>Caj ikut jarak</small></span></label>
     </fieldset>
     <label id="alamatWrap" hidden>Alamat penghantaran<textarea id="f-alamat" placeholder="No. rumah, jalan, taman, poskod" autocomplete="street-address"></textarea></label>
-    <div class="two">
-      <label>Jenis tempahan<select id="f-jenis"><option>Roti &amp; pastri</option><option>Kek tempahan</option><option>Katering / majlis</option></select></label>
-      <label><span id="tarikhLbl">Tarikh ambil</span><input id="f-tarikh" type="date" required></label>
-    </div>
-    <label>Butiran<textarea id="f-nota" placeholder="Contoh: 12 croissant mentega, 1 kek coklat 2kg"></textarea></label>
-    <button class="btn" type="submit">Hantar Tempahan</button>
+    <label><span id="tarikhLbl">Tarikh ambil</span><input id="f-tarikh" type="date" required></label>
+    <label>Nota (pilihan)<textarea id="f-nota" placeholder="Contoh: tulisan atas kek, kurang manis, masa diambil"></textarea></label>
+    <button class="btn" type="submit">Hantar ke WhatsApp</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
 </div></section>
 
 <!-- ===== LAWATI KAMI ===== -->
 <section class="band visit" id="lawati"><div class="wrap vgrid">
-  <figure class="ph round cut vimg"><span>Kopi latte atas piring<small>PNG tanpa latar · 800×800</small></span></figure>
+  <figure class="ph round hero-img float"><img src="images/apartment.jpg" alt="apartment"></figure>
   <div class="vtext">
     <span class="eyebrow">Visit Us</span>
     <h2>Singgah untuk <i>Kopi</i> &amp; Pastri</h2>
     <p>Secawan kopi dan pastri yang baru keluar dari oven. Ruang kami selesa untuk bersarapan, berbual atau bekerja sebentar.</p>
     <ul class="facts">
-      <li><b>Alamat</b><span>Pangsapuri Jenderam Indah, Dengkil</span></li>
-      <li><b>Waktu</b><span>Isnin – Ahad, 7:00 pagi – 8:00 malam</span></li>
+      <li><b>Alamat</b><span>A-1-5, Pangsapuri Jenderam Indah, Jalan Kg. Revolusi, Taman Jenderam Indah, 43800 Dengkil, Selangor</span></li>
+      <li><b>Waktu</b><span>(UPDATE BALIK)</span></li>
       <li><b>Telefon</b><span>014-510 5082</span></li>
     </ul>
-    <a class="btn line" href="#">Dapatkan Arah ▸</a>
+    <a class="btn line" href="https://maps.app.goo.gl/u45xzaZrRUjp3FFa6" target="_blank" rel="noopener">Dapatkan Arah ▸</a>
   </div>
 </div></section>
 
 <footer class="torn-t"><div class="wrap">
   <div class="frow">
     <a class="logo" href="#utama">Ema<i>Bakery</i></a>
-    <ul><li><a href="#utama">Utama</a></li><li><a href="#kenapa">Kenapa Kami</a></li><li><a href="#menu">Menu</a></li><li><a href="#tempah">Tempah</a></li><li><a href="#lawati">Lawati</a></li></ul>
+    <ul><li><a href="#utama">Utama</a></li><li><a href="#menu">Menu</a></li><li><a href="#tempah">Tempah</a></li><li><a href="#lawati">Lawati</a></li></ul>
     <div class="soc" aria-label="Media sosial"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="TikTok">tt</a></div>
   </div>
   <div class="fgrid">
     <div><h3>Ema Bakery</h3><p>Kedai roti kejiranan yang membakar dengan kasih sayang sejak awal pagi.</p></div>
-    <div><h3>Waktu Operasi</h3><ul><li>Isnin – Jumaat: 7 pagi – 8 malam</li><li>Sabtu – Ahad: 7 pagi – 9 malam</li></ul></div>
-    <div><h3>Hubungi</h3><ul><li>014-510 5082</li><li>hello@bakery.my</li><li>Pangsapuri Jenderam Indah, Dengkil</li></ul></div>
+    <div><h3>Waktu Operasi</h3><ul><li>UPDATE BALIK</li></ul></div>
+    <div><h3>Hubungi</h3><ul><li>014-510 5082</li><li>A-1-5, Pangsapuri Jenderam Indah, Jalan Kg. Revolusi, Taman Jenderam Indah, 43800 Dengkil, Selangor</li></ul></div>
   </div>
   <p class="copy">© <span id="yr"></span> Ema Bakery. Semua hak terpelihara.</p>
 </div></footer>
 
+<button class="btn bar" type="button" id="bar" data-open-cart></button>
+
+<dialog class="drawer" id="cart" aria-labelledby="cartTitle">
+  <div class="dhead"><h3 id="cartTitle">Troli Anda</h3><button class="x" type="button" id="closeCart" aria-label="Tutup troli">×</button></div>
+  <ul class="items" id="items"></ul>
+  <div class="dfoot">
+    <div class="total"><span>Jumlah</span><span id="total"></span></div>
+    <button class="btn" type="button" id="checkout">Teruskan Tempahan</button>
+  </div>
+</dialog>
+
 <script>
 {
-  const menu=[["Croissant Mentega","RM 6.50"],["Roti Sourdough","RM 14.00"],["Danish Buah","RM 7.50"],["Kayu Manis Gulung","RM 6.00"],["Kek Coklat (sepotong)","RM 12.00"],["Baguette","RM 9.00"]];
+  // ===== TETAPAN: tukar nombor & produk di sini =====
+  const WHATSAPP='60145105082'; // format antarabangsa, tanpa + atau -
+  const PRODUK=[ // harga dalam RM
+    {id:'marble-keladi',nama:'Kek Marble Keladi',harga:45,img:'images/keladi2.jpeg',desc:'Kek mentega lembut berlingkar keladi ungu, wangi dan tak terlalu manis.'},
+    {id:'marble-rasberry',nama:'Kek Marble Rasberry',harga:45,img:'images/rasberry.jpeg',desc:'Kek mentega berlingkar jem rasberry, rasa manis dan sedikit masam.'},
+    {id:'orange-klasik',nama:'Kek Orange Klasik',harga:15,img:'images/orangeklasik.jpeg',desc:'Kek oren lembap dengan perahan oren segar, sesuai untuk minum petang.'},
+    {id:'durian-butter-cake',nama:'Durian Buttercake',harga:48,img:'images/durian.jpeg',desc:'Kek mentega lembut dan gebu dengan isi durian asli, wangi dan lemak berkrim.'},
+    {id:'orange-poppy-seed',nama:'Kek Orange Poppy Seed',harga:16,img:'images/orangepoppy.jpeg',desc:'Kek oren segar dengan biji poppy yang rangup, bertabur gula halus.'},
+    {id:'lemon-poppy-seed',nama:'Kek Lemon Poppy Seed',harga:16,img:'images/kek1.jpeg',desc:'Kek lemon masam manis dengan biji poppy, bertabur gula halus.'},
+    {id:'choc-cake',nama:'Chocolate Cake',harga:40,img:'images/kek3.jpeg',desc:'Kek coklat lembap dan kaya rasa, untuk penggemar coklat.'}
+  ];
+  const MAX=99;
+
+  const $=id=>document.getElementById(id);
   const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById('menuList').innerHTML=menu.map(([n,p])=>`<div class="mi"><span class="n">${esc(n)}</span><span class="d"></span><span class="p">${esc(p)}</span></div>`).join('');
+  const rm=n=>'RM '+n.toFixed(2);
+  const clamp=n=>Math.min(MAX,Math.max(1,parseInt(n,10)||1));
+  const stepper=(q,nama)=>`<div class="qty"><button type="button" data-step="-1" aria-label="Kurangkan ${esc(nama)}">−</button><input type="number" inputmode="numeric" min="1" max="${MAX}" value="${q}" aria-label="Kuantiti ${esc(nama)}"><button type="button" data-step="1" aria-label="Tambah ${esc(nama)}">+</button></div>`;
+
+  $('catalog').innerHTML=PRODUK.map(p=>`<article class="prod" data-id="${p.id}">
+    <figure class="ph"><img src="${p.img}" alt="${esc(p.nama)}" loading="lazy"></figure>
+    <h3>${esc(p.nama)}</h3><p class="desc">${esc(p.desc)}</p>
+    <p class="cost">${rm(p.harga)}</p>${stepper(1,p.nama)}
+    <button class="btn" type="button" data-add>Tambah</button></article>`).join('');
+
+  // troli: {id: kuantiti}, disimpan supaya tak hilang bila refresh
+  const KEY='emabakery-troli';
+  const cart={};
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY))||{};
+    PRODUK.forEach(p=>{if(saved[p.id])cart[p.id]=clamp(saved[p.id])});
+  }catch(e){}
+
+  const lines=()=>PRODUK.filter(p=>cart[p.id]).map(p=>({...p,q:cart[p.id],sub:p.harga*cart[p.id]}));
+  const sum=ls=>ls.reduce((t,l)=>t+l.sub,0);
+
+  function render(){
+    const ls=lines(),n=ls.reduce((t,l)=>t+l.q,0),total=rm(sum(ls));
+    $('items').innerHTML=ls.map(l=>`<li class="item" data-id="${l.id}">
+      <img src="${l.img}" alt="">
+      <div class="info"><b>${esc(l.nama)}</b><small>${rm(l.harga)} seunit</small>${stepper(l.q,l.nama)}</div>
+      <div class="end"><b>${rm(l.sub)}</b><button class="del" type="button" data-del>Buang</button></div></li>`).join('')
+      ||'<li class="empty">Troli masih kosong.</li>';
+    $('total').textContent=total;
+    $('checkout').disabled=!n;
+    $('count').textContent=n;$('count').hidden=!n;
+    $('bar').innerHTML=`<span>Lihat troli (${n})</span><span>${total}</span>`;
+    $('bar').classList.toggle('on',n>0);
+    document.body.classList.toggle('has-cart',n>0);
+    $('summary').innerHTML=ls.length
+      ?`<ul>${ls.map(l=>`<li><span>${l.q} × ${esc(l.nama)}</span><span>${rm(l.sub)}</span></li>`).join('')}</ul><div class="total"><span>Jumlah</span><span>${total}</span></div>`
+      :'<span>Troli kosong. <a href="#menu">Pilih dari katalog</a>, atau tulis tempahan khas di ruangan nota.</span>';
+    try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}
+  }
+
+  // katalog: pilih kuantiti & tambah
+  $('catalog').addEventListener('click',e=>{
+    const card=e.target.closest('.prod');if(!card)return;
+    const input=card.querySelector('input'),step=e.target.closest('[data-step]'),add=e.target.closest('[data-add]');
+    if(step)input.value=clamp(+input.value+ +step.dataset.step);
+    if(add){
+      const id=card.dataset.id;
+      cart[id]=Math.min(MAX,(cart[id]||0)+clamp(input.value));
+      input.value=1;render();
+      add.textContent='Ditambah ✓';
+      clearTimeout(add.t);add.t=setTimeout(()=>add.textContent='Tambah',1200);
+    }
+  });
+  $('catalog').addEventListener('change',e=>{e.target.value=clamp(e.target.value)});
+
+  // dalam troli: ubah kuantiti / buang
+  function setQty(id,q){
+    cart[id]=clamp(q);render();
+  }
+  $('items').addEventListener('click',e=>{
+    const li=e.target.closest('.item');if(!li)return;
+    const id=li.dataset.id,step=e.target.closest('[data-step]');
+    if(step){
+      setQty(id,cart[id]+ +step.dataset.step);
+      $('items').querySelector(`[data-id="${id}"] [data-step="${step.dataset.step}"]`).focus();
+    }
+    if(e.target.closest('[data-del]')){delete cart[id];render();$('closeCart').focus()}
+  });
+  $('items').addEventListener('change',e=>setQty(e.target.closest('.item').dataset.id,e.target.value));
+
+  const dlg=$('cart');
+  document.querySelectorAll('[data-open-cart]').forEach(b=>b.addEventListener('click',()=>dlg.showModal()));
+  $('closeCart').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()}); // klik luar untuk tutup
+  $('checkout').addEventListener('click',()=>{dlg.close();$('tempah').scrollIntoView()});
+
+  render();
 
   const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');
   btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
@@ -391,10 +479,23 @@ footer p,footer li{font-size:15px;opacity:.9}
 
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const ok=document.getElementById('ok'),nama=document.getElementById('f-nama').value.trim();
-    const cara=form.elements.cara.value==='hantar'?'penghantaran':'ambil sendiri';
-    ok.textContent=`Terima kasih, ${nama}! Tempahan (${cara}) diterima. Ini hanya demo — sambungkan borang ke WhatsApp, e-mel atau sistem tempahan anda.`;
-    ok.classList.add('on');
+    const ok=$('ok'),val=id=>$(id).value.trim(),ls=lines(),nota=val('f-nota');
+    const show=html=>{ok.innerHTML=html;ok.classList.add('on')};
+    if(!ls.length&&!nota){show('Sila tambah produk ke troli, atau tulis tempahan khas di ruangan nota.');return}
+    const hantar=form.elements.cara.value==='hantar';
+    const msg=['Salam Ema Bakery, saya nak buat tempahan.','',
+      `Nama: ${val('f-nama')}`,
+      `No. telefon: ${val('f-tel')}`,
+      `Cara terima: ${hantar?'Penghantaran':'Ambil sendiri'}`,
+      ...(hantar?[`Alamat: ${val('f-alamat')}`]:[]),
+      `Tarikh ${hantar?'hantar':'ambil'}: ${val('f-tarikh').split('-').reverse().join('/')}`];
+    if(ls.length)msg.push('','*Pesanan:*',
+      ...ls.map((l,i)=>`${i+1}. ${l.nama} x${l.q} = ${rm(l.sub)}`),
+      `*Jumlah: ${rm(sum(ls))}*`+(hantar?' (belum termasuk caj penghantaran)':''));
+    if(nota)msg.push('',`Nota: ${nota}`);
+    const url=`https://wa.me/${60145105082}?text=${encodeURIComponent(msg.join('\n'))}`;
+    window.open(url,'_blank','noopener');
+    show(`Tekan hantar dalam WhatsApp untuk sahkan tempahan. Tak terbuka? <a href="${esc(url)}" target="_blank" rel="noopener">Buka WhatsApp</a>`);
   });
 }
 </script>
